@@ -13,7 +13,7 @@ public class Weather.NwsProvider : Object {
 
     private static string base_url () {
         // The override is for testing against a stand-in server
-        return Environment.get_variable ("OCULUS_WEATHER_NWS_URL") ?? "https://api.weather.gov";
+        return Environment.get_variable ("ORBYLIS_WEATHER_NWS_URL") ?? "https://api.weather.gov";
     }
 
     private static string coordinates (double latitude, double longitude) {

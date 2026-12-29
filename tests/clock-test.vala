@@ -79,7 +79,7 @@ private class FakeSystem : Object {
         connection.emit_signal (
             null, "/org/freedesktop/Accounts/User", "org.freedesktop.DBus.Properties", "PropertiesChanged",
             new Variant.tuple ({
-                new Variant.string ("io.elementary.pantheon.AccountsService"), changed.end (), new Variant.strv ({})
+                new Variant.string ("org.orbylis.pantheon.AccountsService"), changed.end (), new Variant.strv ({})
             })
         );
     }
@@ -495,12 +495,12 @@ private static void rows_and_days_open_the_apps () {
     wait_for (() => log_of ("calendar.log") != "", "a middle click");
 
     // Without the calendar app, that is said
-    FileUtils.rename (home + "/bin/com.oculusdesktop.calendar", home + "/bin/away");
+    FileUtils.rename (home + "/bin/org.orbylis.calendar", home + "/bin/away");
     click (panel, 1);
     wait_for (() => dialog_says ("Unable To Launch Calendar"), "the panel's dialog");
     list ().row_activated (row_called ("Dentist"));
     wait_for (() => dialog_says ("Unable To Launch Calendar"), "the list's dialog");
-    FileUtils.rename (home + "/bin/away", home + "/bin/com.oculusdesktop.calendar");
+    FileUtils.rename (home + "/bin/away", home + "/bin/org.orbylis.calendar");
 
     // Tasks open their own app, or say that it is missing
     closed = 0;
@@ -921,10 +921,10 @@ public static int main (string[] args) {
     Environment.set_variable ("GTK_A11Y", "none", true);
 
     // The calendar app and web addresses are scripts which note what they were given
-    write_file (home + "/bin/com.oculusdesktop.calendar",
+    write_file (home + "/bin/org.orbylis.calendar",
                 "#!/bin/sh\necho \"$*\" >> '%s/calendar.log'\n".printf (home));
     write_file (home + "/bin/open-uri", "#!/bin/sh\necho \"$*\" >> '%s/uri.log'\n".printf (home));
-    FileUtils.chmod (home + "/bin/com.oculusdesktop.calendar", 0700);
+    FileUtils.chmod (home + "/bin/org.orbylis.calendar", 0700);
     FileUtils.chmod (home + "/bin/open-uri", 0700);
     write_file (home + "/data/applications/test-uri.desktop",
                 "[Desktop Entry]\nType=Application\nName=Test\nExec=%s/bin/open-uri %%u\n".printf (home)

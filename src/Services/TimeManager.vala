@@ -22,7 +22,7 @@ interface Manager : Object {
     public signal void prepare_for_sleep (bool sleeping);
 }
 
-[DBus (name = "io.elementary.pantheon.AccountsService")]
+[DBus (name = "org.orbylis.pantheon.AccountsService")]
 interface Pantheon.AccountsService : Object {
     public abstract string time_format { owned get; set; }
 }
@@ -53,7 +53,7 @@ public class DateTime.Services.TimeManager : Object {
 
         add_timeout ();
         try {
-            var clock_settings = new GLib.Settings ("io.elementary.desktop.wingpanel.datetime");
+            var clock_settings = new GLib.Settings ("org.orbylis.desktop.wingpanel.datetime");
             clock_settings.bind ("clock-show-seconds", this, "clock-show-seconds", SettingsBindFlags.DEFAULT);
 
             notify["clock-show-seconds"].connect (() => {

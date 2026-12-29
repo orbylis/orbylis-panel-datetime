@@ -12,7 +12,7 @@ public class Weather.RadarApplication : Gtk.Application {
 
     public RadarApplication () {
         Object (
-            application_id: "com.oculusdesktop.weather.radar",
+            application_id: "org.orbylis.weather.radar",
             flags: ApplicationFlags.HANDLES_COMMAND_LINE
         );
     }

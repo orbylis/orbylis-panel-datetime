@@ -130,7 +130,7 @@ private static void the_record_is_written_afterwards () {
 
 private static void choose (double latitude, double longitude) {
     var city = GWeather.Location.get_world ().find_nearest_city (latitude, longitude);
-    var settings = new Settings ("com.oculusdesktop.panel.weather");
+    var settings = new Settings ("org.orbylis.panel.weather");
     settings.set_value ("location", new Variant.maybe (null, new Variant.variant (city.serialize ())));
 }
 
@@ -151,11 +151,11 @@ private static void looking_up_places_does_not_stall () {
     service.refresh (0);
     settle (500);
     assert_cmpint (AtomicInt.get (ref places.lookups), CompareOperator.EQ, lookups);
-    new Settings ("com.oculusdesktop.panel.weather").reset ("location");
+    new Settings ("org.orbylis.panel.weather").reset ("location");
 }
 
 private static void a_refresh_that_changes_nothing_is_silent () {
-    var settings = new Settings ("com.oculusdesktop.panel.weather");
+    var settings = new Settings ("org.orbylis.panel.weather");
     settings.set_boolean ("enabled", false);
     var service = new Weather.WeatherService (new Weather.Notifier ());
     settle (500);
@@ -208,7 +208,7 @@ private static void a_long_forecast_does_not_stall () {
         Thread.usleep (1000);
     }
 
-    Environment.set_variable ("OCULUS_WEATHER_NWS_URL", "http://127.0.0.1:%d".printf (port), true);
+    Environment.set_variable ("ORBYLIS_WEATHER_NWS_URL", "http://127.0.0.1:%d".printf (port), true);
     var done = false;
     var stall = new Test.Stall ();
     new Weather.NwsProvider ().fetch.begin (36.0, -96.0, new Cancellable (), (obj, result) => {
@@ -254,7 +254,7 @@ public static int main (string[] args) {
     bus.up ();
     Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", bus.get_bus_address (), true);
     // Nothing is asked of a real weather service
-    Environment.set_variable ("OCULUS_WEATHER_NWS_URL", "http://127.0.0.1:9", true);
+    Environment.set_variable ("ORBYLIS_WEATHER_NWS_URL", "http://127.0.0.1:9", true);
 
     GLib.Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);

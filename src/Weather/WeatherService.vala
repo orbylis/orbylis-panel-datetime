@@ -12,7 +12,7 @@ private interface Weather.Presence : Object {
  * Decides where "here" is, when to ask, and whom.
  */
 public class Weather.WeatherService : Object {
-    public const string APP_ID = "com.oculusdesktop.weather";
+    public const string APP_ID = "org.orbylis.weather";
 
     private const uint PRESENCE_IDLE = 3;
     private const int64 ALERT_INTERVAL = 5 * TimeSpan.MINUTE;
@@ -71,7 +71,7 @@ public class Weather.WeatherService : Object {
     }
 
     construct {
-        settings = new Settings ("com.oculusdesktop.panel.weather");
+        settings = new Settings ("org.orbylis.panel.weather");
         weather_settings = new Settings ("org.gnome.GWeather4");
     }
 

@@ -330,7 +330,7 @@ private static string log_of (string name) {
 
 private static void choose (double latitude, double longitude) {
     var city = GWeather.Location.get_world ().find_nearest_city (latitude, longitude);
-    var settings = new Settings ("com.oculusdesktop.panel.weather");
+    var settings = new Settings ("org.orbylis.panel.weather");
     settings.set_value ("location", new Variant.maybe (null, new Variant.variant (city.serialize ())));
 }
 
@@ -341,7 +341,7 @@ private static bool reporting = false;
 private static void report_up (void* fixture) {
     failing = false;
     warned = true;
-    new Settings ("com.oculusdesktop.panel.weather").reset ("enabled");
+    new Settings ("org.orbylis.panel.weather").reset ("enabled");
     desktop.presence (0);
     choose (36.15, -95.99);
     // A case before may have left a report without warnings: waking up asks again. A wake-up while its last request is
@@ -466,7 +466,7 @@ private static void a_notification_opens_its_alert () {
 
     toggled = "";
     var actions = DBusActionGroup.get (
-        application.get_dbus_connection (), Weather.WeatherService.APP_ID, "/com/oculusdesktop/weather"
+        application.get_dbus_connection (), Weather.WeatherService.APP_ID, "/org/orbylis/weather"
     );
     actions.list_actions ();
     settle ();
@@ -704,7 +704,7 @@ private static void the_map_is_darkened_off_the_main_loop () {
 private static void a_slow_tile_does_not_stall () {
     var radar = show_radar (33.45, -112.07);
     wait_for (() => text_of (radar).contains (":"), "the pictures");
-    var folder = home + "/cache/com.oculusdesktop.weather/tiles";
+    var folder = home + "/cache/org.orbylis.weather/tiles";
     // The tile of the place itself, at the zoom the radar starts at
     var path = folder + "/7-24-51.jpg";
     assert_true (FileUtils.test (path, FileTest.EXISTS));
@@ -809,7 +809,7 @@ private static void abroad_the_radar_is_a_web_page () {
 }
 
 private static void turned_off_it_asks_nothing () {
-    var settings = new Settings ("com.oculusdesktop.panel.weather");
+    var settings = new Settings ("org.orbylis.panel.weather");
     requests = "";
     settings.set_boolean ("enabled", false);
     settle ();
@@ -851,7 +851,7 @@ private static void the_radar_window_takes_a_position () {
 
     wait_for (() => "GetMap /conus/" in requests, "the window's radar");
     var actions = DBusActionGroup.get (
-        application.get_dbus_connection (), "com.oculusdesktop.weather.radar", "/com/oculusdesktop/weather/radar"
+        application.get_dbus_connection (), "org.orbylis.weather.radar", "/org/orbylis/weather/radar"
     );
     actions.list_actions ();
     settle ();
@@ -894,10 +894,10 @@ public static int main (string[] args) {
     DirUtils.create_with_parents (home + "/data/applications", 0700);
     DirUtils.create_with_parents (home + "/bin", 0700);
     write_file (home + "/bin/open-uri", "#!/bin/sh\necho \"$*\" >> '%s/uri.log'\n".printf (home));
-    write_file (home + "/bin/com.oculusdesktop.weather.radar",
+    write_file (home + "/bin/org.orbylis.weather.radar",
            "#!/bin/sh\necho \"$*\" >> '%s/radar.log'\n".printf (home));
     FileUtils.chmod (home + "/bin/open-uri", 0700);
-    FileUtils.chmod (home + "/bin/com.oculusdesktop.weather.radar", 0700);
+    FileUtils.chmod (home + "/bin/org.orbylis.weather.radar", 0700);
     write_file (home + "/data/applications/test-uri.desktop",
            "[Desktop Entry]\nType=Application\nName=Test\nExec=%s/bin/open-uri %%u\n".printf (home)
            + "MimeType=x-scheme-handler/settings;x-scheme-handler/https;\n");
@@ -934,16 +934,16 @@ public static int main (string[] args) {
     }
 
     base_url = "http://127.0.0.1:%d".printf (server.get_uris ().data.get_port ());
-    Environment.set_variable ("OCULUS_WEATHER_NWS_URL", base_url, true);
-    Environment.set_variable ("OCULUS_WEATHER_RADAR_URL", base_url, true);
-    Environment.set_variable ("OCULUS_WEATHER_MAP_URL", base_url, true);
+    Environment.set_variable ("ORBYLIS_WEATHER_NWS_URL", base_url, true);
+    Environment.set_variable ("ORBYLIS_WEATHER_RADAR_URL", base_url, true);
+    Environment.set_variable ("ORBYLIS_WEATHER_MAP_URL", base_url, true);
 
     GLib.Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
 
     try {
         desktop = new FakeDesktop ();
-        application = new Gtk.Application ("com.oculusdesktop.weather.Test", ApplicationFlags.NON_UNIQUE);
+        application = new Gtk.Application ("org.orbylis.weather.Test", ApplicationFlags.NON_UNIQUE);
         application.register ();
     } catch (Error e) {
         error ("%s", e.message);

@@ -36,7 +36,7 @@ public class DateTime.Indicator : Wingpanel.Indicator {
         GLib.Intl.bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
         GLib.Intl.bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
 
-        settings = new GLib.Settings ("io.elementary.desktop.wingpanel.datetime");
+        settings = new GLib.Settings ("org.orbylis.desktop.wingpanel.datetime");
     }
 
     construct {
@@ -120,18 +120,18 @@ public class DateTime.Indicator : Wingpanel.Indicator {
                     calendar.show_date_in_maya (((DateTime.ComponentRow) row).date);
                     close ();
                 } else if (component_row.source_selectable is E.SourceTaskList) {
-                    var appinfo = new DesktopAppInfo ("com.oculusdesktop.tasks.desktop");
+                    var appinfo = new DesktopAppInfo ("org.orbylis.tasks.desktop");
                     try {
                         // There is no app info at all when Tasks is not installed
                         if (appinfo == null) {
-                            throw new IOError.NOT_FOUND ("com.oculusdesktop.tasks.desktop was not found");
+                            throw new IOError.NOT_FOUND ("org.orbylis.tasks.desktop was not found");
                         }
 
                         appinfo.launch (null, null);
                     } catch (Error e) {
                         var dialog = new Granite.MessageDialog.with_image_from_icon_name (
                             _("Unable To launch Tasks"),
-                            _("The program \"com.oculusdesktop.tasks\" may not be installed"),
+                            _("The program \"org.orbylis.tasks\" may not be installed"),
                             "dialog-error"
                         );
                         dialog.show_error_details (e.message);

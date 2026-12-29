@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Weather Radar
 Comment=Recent radar around your location
-Exec=com.oculusdesktop.weather.radar
+Exec=org.orbylis.weather.radar
 Icon=weather-storm-symbolic
 Terminal=false
 Type=Application

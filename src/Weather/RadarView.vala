@@ -10,7 +10,7 @@ public class Weather.RadarView : Gtk.Box {
     // The size in the popover, and the smallest it is drawn at
     private const int WIDTH = 328;
     private const int HEIGHT = 300;
-    private const string CACHE_ID = "com.oculusdesktop.weather";
+    private const string CACHE_ID = "org.orbylis.weather";
     private const int TILE_SIZE = 256;
     private const double ORIGIN = 20037508.342789244;
     private const int MIN_ZOOM = 5;
@@ -361,7 +361,7 @@ public class Weather.RadarView : Gtk.Box {
             var area_name = region (latitude, longitude);
             // The override is for testing against a stand-in server
             var service = "%s/%s/%s_bref_qcd/ows?service=WMS&version=1.3.0".printf (
-                Environment.get_variable ("OCULUS_WEATHER_RADAR_URL") ?? "https://opengeo.ncep.noaa.gov/geoserver",
+                Environment.get_variable ("ORBYLIS_WEATHER_RADAR_URL") ?? "https://opengeo.ncep.noaa.gov/geoserver",
                 area_name, area_name
             );
 
@@ -517,7 +517,7 @@ public class Weather.RadarView : Gtk.Box {
         if (picture == null) {
             var bytes = yield Http.get_bytes (
                 "%s/tile/%d/%d/%d".printf (
-                    Environment.get_variable ("OCULUS_WEATHER_MAP_URL")
+                    Environment.get_variable ("ORBYLIS_WEATHER_MAP_URL")
                         ?? "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer",
                     zoom, y, x
                 ),

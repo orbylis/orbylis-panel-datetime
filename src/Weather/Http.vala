@@ -24,7 +24,7 @@ namespace Weather.Http {
     public string contact_info () {
         var name = (Environment.get_os_info (OsInfoKey.NAME) ?? "Linux").replace (" ", "");
         var version = Environment.get_os_info (OsInfoKey.VERSION_ID) ?? "";
-        var home = Environment.get_os_info (OsInfoKey.HOME_URL) ?? "https://oculusdesktop.com";
+        var home = Environment.get_os_info (OsInfoKey.HOME_URL) ?? "https://orbylis.org";
 
         return "%s%s; %s".printf (name, version == "" ? "" : "/" + version, home);
     }
@@ -32,9 +32,9 @@ namespace Weather.Http {
     public string user_agent () {
         var name = (Environment.get_os_info (OsInfoKey.NAME) ?? "Linux").replace (" ", "");
         var version = Environment.get_os_info (OsInfoKey.VERSION_ID) ?? "";
-        var home = Environment.get_os_info (OsInfoKey.HOME_URL) ?? "https://oculusdesktop.com";
+        var home = Environment.get_os_info (OsInfoKey.HOME_URL) ?? "https://orbylis.org";
 
-        return "%s%s (com.oculusdesktop.panel.weather; %s)".printf (name, version == "" ? "" : "/" + version, home);
+        return "%s%s (org.orbylis.panel.weather; %s)".printf (name, version == "" ? "" : "/" + version, home);
     }
 
     public async Bytes get_bytes (string url, Cancellable? cancellable) throws Error {

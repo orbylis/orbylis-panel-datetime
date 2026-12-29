@@ -48,7 +48,7 @@ public class DateTime.Widgets.GridDay : Granite.Bin {
 
     static construct {
         provider = new Gtk.CssProvider ();
-        provider.load_from_resource ("/io/elementary/desktop/wingpanel/datetime/GridDay.css");
+        provider.load_from_resource ("/org/orbylis/desktop/wingpanel/datetime/GridDay.css");
     }
 
     construct {

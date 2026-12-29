@@ -89,7 +89,7 @@ public Wingpanel.Indicator? get_indicator (Module module, Wingpanel.ServerType s
     }
 
     var source = SettingsSchemaSource.get_default ();
-    if (source.lookup ("com.oculusdesktop.panel.weather", true) == null
+    if (source.lookup ("org.orbylis.panel.weather", true) == null
         || source.lookup ("org.gnome.GWeather4", true) == null) {
         warning ("Weather settings schemas are missing, not loading Weather");
         return null;

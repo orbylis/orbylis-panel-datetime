@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema path="/com/oculusdesktop/panel/weather/" id="com.oculusdesktop.panel.weather">
+  <schema path="/org/orbylis/panel/weather/" id="org.orbylis.panel.weather">
     <key type="b" name="enabled">
       <default>true</default>
       <summary>Show the weather in the panel</summary>

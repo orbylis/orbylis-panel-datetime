@@ -4,7 +4,7 @@
 test_schemas = custom_target('test-schemas',
     input: [
         meson.project_source_root() / 'data' / 'datetime.gschema.xml',
-        meson.project_source_root() / 'data' / 'com.oculusdesktop.panel.weather.gschema.xml',
+        meson.project_source_root() / 'data' / 'org.orbylis.panel.weather.gschema.xml',
     ],
     output: 'gschemas.compiled',
     command: [find_program('sh'), '-c', 'out="$0"; cp "$@" "$out" && glib-compile-schemas "$out"',

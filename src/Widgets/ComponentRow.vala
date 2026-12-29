@@ -55,7 +55,7 @@ public class DateTime.ComponentRow : Gtk.ListBoxRow {
 
     static construct {
         css_provider = new Gtk.CssProvider ();
-        css_provider.load_from_resource ("/io/elementary/desktop/wingpanel/datetime/EventRow.css");
+        css_provider.load_from_resource ("/org/orbylis/desktop/wingpanel/datetime/EventRow.css");
 
         time_manager = Services.TimeManager.get_default ();
     }

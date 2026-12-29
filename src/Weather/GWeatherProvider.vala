@@ -6,7 +6,7 @@
 public class Weather.GWeatherProvider : Object {
     public async Report fetch (GWeather.Location location, Cancellable cancellable) throws Error {
         var info = new GWeather.Info (null);
-        info.application_id = "com.oculusdesktop.weather";
+        info.application_id = "org.orbylis.weather";
         info.contact_info = Http.contact_info ();
         info.enabled_providers = GWeather.Provider.MET_NO | GWeather.Provider.METAR;
 

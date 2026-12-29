@@ -244,7 +244,7 @@ public class Weather.PopoverWidget : Gtk.Box {
     }
 
     private void open_radar_window () {
-        var command = "com.oculusdesktop.weather.radar %s %s %s".printf (
+        var command = "org.orbylis.weather.radar %s %s %s".printf (
             Http.number (service.latitude, "%.4f"),
             Http.number (service.longitude, "%.4f"),
             Shell.quote (service.report == null ? "" : service.report.place)

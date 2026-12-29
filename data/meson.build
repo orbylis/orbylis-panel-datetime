@@ -14,13 +14,13 @@ install_data(
 )
 
 install_data(
-    'com.oculusdesktop.panel.weather.gschema.xml',
+    'org.orbylis.panel.weather.gschema.xml',
     install_dir: get_option('datadir') / 'glib-2.0' / 'schemas'
 )
 
 i18n.merge_file(
-    input: 'com.oculusdesktop.weather.desktop.in',
-    output: 'com.oculusdesktop.weather.desktop',
+    input: 'org.orbylis.weather.desktop.in',
+    output: 'org.orbylis.weather.desktop',
     po_dir: meson.project_source_root() / 'po' / 'extra',
     type: 'desktop',
     install: true,
@@ -28,8 +28,8 @@ i18n.merge_file(
 )
 
 i18n.merge_file(
-    input: 'com.oculusdesktop.weather.radar.desktop.in',
-    output: 'com.oculusdesktop.weather.radar.desktop',
+    input: 'org.orbylis.weather.radar.desktop.in',
+    output: 'org.orbylis.weather.radar.desktop',
     po_dir: meson.project_source_root() / 'po' / 'extra',
     type: 'desktop',
     install: true,

@@ -8,14 +8,14 @@ project(
 i18n = import('i18n')
 gnome = import('gnome')
 
-gettext_name = 'com.oculusdesktop.panel.' + meson.project_name()
+gettext_name = 'org.orbylis.panel.' + meson.project_name()
 
 prefix = get_option('prefix')
 libdir = prefix / get_option('libdir')
 
 add_global_arguments('-DGETTEXT_PACKAGE="@0@"'.format(gettext_name), language:'c')
 add_project_arguments(['--vapidir', meson.current_source_dir() / 'vapi'], language: 'vala')
-add_project_arguments('-DG_LOG_DOMAIN="com.oculusdesktop.panel.datetime"', language:'c')
+add_project_arguments('-DG_LOG_DOMAIN="org.orbylis.panel.datetime"', language:'c')
 
 gresource = gnome.compile_resources(
     'gresource',
@@ -134,7 +134,7 @@ shared_module(
 
 # The radar in a window of its own, so that it is an app in the Dock and not part of the panel
 radar_app = executable(
-    'com.oculusdesktop.weather.radar',
+    'org.orbylis.weather.radar',
     config_file,
     'src/Radar/Application.vala',
     'src/Weather/Http.vala',
