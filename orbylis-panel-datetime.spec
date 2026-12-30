@@ -19,13 +19,13 @@ BuildRequires:  sassc
 BuildRequires:  git
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  pkgconfig(gobject-2.0)
-BuildRequires:  pkgconfig(granite-7)
+BuildRequires:  pkgconfig(granite-9)
 BuildRequires:  pkgconfig(gtk4)
 BuildRequires:  pkgconfig(libadwaita-1)
 BuildRequires:  pkgconfig(libecal-2.0)
 BuildRequires:  pkgconfig(libedataserver-1.2)
 BuildRequires:  pkgconfig(libical-glib)
-BuildRequires:  pkgconfig(wingpanel-9)
+BuildRequires:  pkgconfig(orbylispanel)
 BuildRequires:  pkgconfig(gee-0.8)
 BuildRequires:  pkgconfig(gweather4)
 BuildRequires:  pkgconfig(json-glib-1.0)
@@ -34,7 +34,7 @@ BuildRequires:  pkgconfig(libsoup-3.0)
 
 # The weather indicator: the location service, and the panel that puts it beside the clock
 Requires:       geoclue2
-Requires:       orbylis-wingpanel >= 27.0-14
+Requires:       orbylis-panel >= 27.0-14
 
 %description
 The panel indicator that shows the clock, with a calendar and today's events.
@@ -59,7 +59,7 @@ and is now maintained by Orbylis Desktop.
 %files -f org.orbylis.panel.datetime.lang
 %license COPYING
 %{_bindir}/org.orbylis.weather.radar
-%{_libdir}/wingpanel-9/
+%{_libdir}/orbylispanel/
 %{_datadir}/applications/org.orbylis.weather.desktop
 %{_datadir}/applications/org.orbylis.weather.radar.desktop
 %{_datadir}/glib-2.0/schemas/org.orbylis.panel.datetime.gschema.xml
