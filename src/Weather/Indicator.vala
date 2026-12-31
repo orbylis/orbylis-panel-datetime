@@ -3,8 +3,7 @@
  */
 
 public class Weather.Indicator : Wingpanel.Indicator {
-    private WeatherService service;
-    private Notifier notifier;
+    private Client service;
     private PanelWidget? panel_widget = null;
     private PopoverWidget? popover_widget = null;
     private bool is_open = false;
@@ -19,10 +18,9 @@ public class Weather.Indicator : Wingpanel.Indicator {
     }
 
     construct {
-        notifier = new Notifier ();
-        service = new WeatherService (notifier);
+        service = new Client ();
         service.changed.connect (update);
-        notifier.show_requested.connect (show_alert);
+        service.show_requested.connect (show_alert);
     }
 
     public override Gtk.Widget get_display_widget () {
@@ -36,7 +34,7 @@ public class Weather.Indicator : Wingpanel.Indicator {
 
     public override Gtk.Widget? get_widget () {
         if (popover_widget == null) {
-            popover_widget = new PopoverWidget (service, notifier);
+            popover_widget = new PopoverWidget (service);
             popover_widget.close_requested.connect (() => close ());
         }
 
@@ -89,9 +87,8 @@ public Wingpanel.Indicator? get_indicator (Module module, Wingpanel.ServerType s
     }
 
     var source = SettingsSchemaSource.get_default ();
-    if (source.lookup ("org.orbylis.panel.weather", true) == null
-        || source.lookup ("org.gnome.GWeather4", true) == null) {
-        warning ("Weather settings schemas are missing, not loading Weather");
+    if (source.lookup ("org.orbylis.panel.weather", true) == null) {
+        warning ("The weather settings schema is missing, not loading Weather");
         return null;
     }
 

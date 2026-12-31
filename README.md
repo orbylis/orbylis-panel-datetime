@@ -4,6 +4,12 @@
 
 ![Screenshot](data/screenshot.png?raw=true)
 
+## Weather
+
+`orbylis-weatherd` (package `orbylis-weather`) is the only thing that fetches the weather. It offers
+`org.orbylis.Weather1` on the session bus: `GetState` and `Lookup (place)` answer in JSON (°C, km/h, and the units the
+person reads in). The panel indicator is one of its readers; Orby is another.
+
 ## Building and Installation
 
 You'll need the following dependencies:

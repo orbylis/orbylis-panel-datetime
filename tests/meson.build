@@ -27,6 +27,8 @@ weather_ui_test = executable(
     config_file,
     weather_model_sources,
     weather_ui_sources,
+    weather_service_sources,
+    weather_names_sources,
     dependencies: weather_deps + [meson.get_compiler('vala').find_library('posix')],
     build_by_default: false,
 )
@@ -65,6 +67,8 @@ weather_async_test = executable(
     config_file,
     weather_model_sources,
     weather_ui_sources,
+    weather_service_sources,
+    weather_names_sources,
     dependencies: weather_deps + [meson.get_compiler('vala').find_library('posix')],
     build_by_default: false,
 )

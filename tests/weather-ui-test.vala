@@ -608,7 +608,7 @@ private static void nothing_new_changes_nothing () {
 
 private static void a_dropped_popover_is_freed () {
     var freed = false;
-    var other = new Weather.PopoverWidget (popover.service, popover.notifier);
+    var other = new Weather.PopoverWidget (popover.service);
     other.update ();
     other.weak_ref (() => freed = true);
     other = null;
@@ -954,6 +954,18 @@ public static int main (string[] args) {
     toggle.activate.connect ((parameter) => toggled = parameter.get_string ());
     application.add_action (toggle);
     Granite.init ();
+
+    // The service in this process, on the test's own bus; the indicator reads it as the panel would
+    var notifier = new Weather.Notifier ();
+    var exporter = new Weather.Exporter (new Weather.WeatherService (notifier), notifier);
+    try {
+        var connection = application.get_dbus_connection ();
+        connection.register_object (Weather.Names.PATH, exporter);
+        Bus.own_name_on_connection (connection, Weather.Names.BUS, BusNameOwnerFlags.NONE);
+    } catch (Error e) {
+        error ("%s", e.message);
+    }
+    settle (500);
 
     var module = Module.open (null, ModuleFlags.LAZY);
     assert_null (get_indicator (module, Wingpanel.ServerType.GREETER));

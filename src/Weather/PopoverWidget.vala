@@ -129,8 +129,7 @@ public class Weather.PopoverWidget : Gtk.Box {
 
     public signal void close_requested ();
 
-    public WeatherService service { get; construct; }
-    public Notifier notifier { get; construct; }
+    public Feed service { get; construct; }
 
     private Gtk.Stack stack;
     private Gtk.Box content;
@@ -164,8 +163,8 @@ public class Weather.PopoverWidget : Gtk.Box {
     private Gee.HashSet<string> open_alerts = new Gee.HashSet<string> ();
     private Settings interface_settings = new Settings ("org.gnome.desktop.interface");
 
-    public PopoverWidget (WeatherService service, Notifier notifier) {
-        Object (service: service, notifier: notifier, orientation: Gtk.Orientation.VERTICAL);
+    public PopoverWidget (Feed service) {
+        Object (service: service, orientation: Gtk.Orientation.VERTICAL);
     }
 
     construct {
@@ -314,7 +313,7 @@ public class Weather.PopoverWidget : Gtk.Box {
         var seen = new Gee.HashSet<string> ();
         AlertCard? before = null;
         foreach (var alert in service.alerts) {
-            var key = notifier.key_for (alert);
+            var key = service.key_for (alert);
             var id = key in seen ? alert.id : key;
             seen.add (id);
 

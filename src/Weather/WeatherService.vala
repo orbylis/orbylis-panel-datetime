@@ -11,26 +11,13 @@ private interface Weather.Presence : Object {
 /**
  * Decides where "here" is, when to ask, and whom.
  */
-public class Weather.WeatherService : Object {
+public class Weather.WeatherService : Weather.Feed {
     public const string APP_ID = "org.orbylis.weather";
 
     private const uint PRESENCE_IDLE = 3;
     private const int64 ALERT_INTERVAL = 5 * TimeSpan.MINUTE;
     private const int64 FORECAST_INTERVAL = 30 * TimeSpan.MINUTE;
-    private const int64 STALE_AFTER = 3 * TimeSpan.HOUR;
     private const string[] NWS_COUNTRIES = { "US", "PR", "VI", "GU", "AS", "MP" };
-
-    public Report? report { get; private set; default = null; }
-    public Gee.ArrayList<Alert> alerts { get; private set; default = new Gee.ArrayList<Alert> (); }
-    public bool enabled { get; private set; default = false; }
-    public Units units { get; private set; default = new Units (); }
-
-    // Where the radar looks and whether NWS covers it
-    public double latitude { get; private set; default = 0; }
-    public double longitude { get; private set; default = 0; }
-    public bool in_nws_area { get; private set; default = false; }
-
-    public signal void changed ();
 
     private Settings settings;
     private Settings weather_settings;
@@ -351,7 +338,7 @@ public class Weather.WeatherService : Object {
      *
      * @param forecast_age how old the last forecast attempt may be
      */
-    public void refresh (int64 forecast_age = 30 * TimeSpan.MINUTE) {
+    public override void refresh (int64 forecast_age = 30 * TimeSpan.MINUTE) {
         if (!enabled || idle || city == null || !NetworkMonitor.get_default ().network_available) {
             notify_changed ();
             return;
@@ -485,7 +472,83 @@ public class Weather.WeatherService : Object {
         notifier.update (alerts, enabled && settings.get_boolean ("alert-notifications"), units);
     }
 
-    public bool has_current () {
-        return report != null && new DateTime.now_utc ().difference (report.fetched) < STALE_AFTER;
+    public override string key_for (Alert alert) {
+        return notifier.key_for (alert);
+    }
+
+    /**
+     * Answers a question about one place, or about here when it is empty. What the panel shows is used for here when it
+     * is fresh; otherwise it is asked for now, without touching the panel's or its notifications.
+     */
+    public async Snapshot look_up (string place) throws IOError {
+        if (place == "" && enabled && report != null
+            && new DateTime.now_utc ().difference (report.fetched) < FORECAST_INTERVAL) {
+            return new Snapshot (units, latitude, longitude, in_nws_area, report, alerts);
+        }
+
+        GWeather.Location? target = null;
+        var named = place != "";
+        double lat = 0, lon = 0;
+        if (named) {
+            yield in_thread (() => {
+                places_mutex.lock ();
+                var world = GWeather.Location.get_world ();
+                target = world == null ? null : find_place (world, place);
+                places_mutex.unlock ();
+            });
+            if (target == null) {
+                throw new IOError.NOT_FOUND ("No place called %s is known", place);
+            }
+
+            target.get_coords (out lat, out lon);
+        } else {
+            target = yield chosen_city ();
+            if (target != null) {
+                target.get_coords (out lat, out lon);
+                named = true;
+            } else if (location_services == null || location_services.get_boolean ("enabled")) {
+                try {
+                    var found = geoclue ?? yield new GClue.Simple (APP_ID, GClue.AccuracyLevel.CITY, null);
+                    lat = found.location.latitude;
+                    lon = found.location.longitude;
+                    target = yield nearest_city (lat, lon);
+                } catch (Error e) {
+                    debug ("No location: %s", e.message);
+                }
+            }
+
+            if (target == null) {
+                throw new IOError.NOT_SUPPORTED ("This computer's location is not available");
+            }
+        }
+
+        var country = target.get_country ();
+        var answer = new Snapshot (units, lat, lon, country == null ? named : country in NWS_COUNTRIES);
+        Report found_report;
+        Gee.ArrayList<Alert>? warnings = null;
+
+        try {
+            if (answer.in_nws_area) {
+                var provider = new NwsProvider ();
+                found_report = yield provider.fetch (lat, lon, new Cancellable ());
+                try {
+                    var received = yield provider.fetch_alerts (lat, lon, new Cancellable ());
+                    warnings = Alert.active (received, new DateTime.now_utc ());
+                } catch (Error e) {
+                    warning ("Could not check for weather alerts: %s", e.message);
+                }
+            } else {
+                found_report = yield gweather.fetch (target, new Cancellable ());
+            }
+        } catch (Error e) {
+            throw new IOError.FAILED ("The weather could not be fetched: %s", e.message);
+        }
+
+        if (named || found_report.place == "") {
+            found_report.place = target.get_city_name () ?? target.get_name ();
+        }
+        answer.fill (found_report, warnings);
+
+        return answer;
     }
 }

@@ -32,8 +32,8 @@ BuildRequires:  pkgconfig(json-glib-1.0)
 BuildRequires:  pkgconfig(libgeoclue-2.0)
 BuildRequires:  pkgconfig(libsoup-3.0)
 
-# The weather indicator: the location service, and the panel that puts it beside the clock
-Requires:       geoclue2
+# The weather indicator: the weather service, and the panel that puts it beside the clock
+Requires:       orbylis-weather%{?_isa} = %{version}-%{release}
 Requires:       orbylis-panel >= 27.0-14
 
 %description
@@ -41,6 +41,16 @@ The panel indicator that shows the clock, with a calendar and today's events.
 
 It originated at elementary OS (https://github.com/elementary/panel-datetime)
 and is now maintained by Orbylis Desktop.
+
+%package -n orbylis-weather
+Summary:        The weather service of Orbylis Desktop
+# Where the computer is
+Requires:       geoclue2
+
+%description -n orbylis-weather
+org.orbylis.Weather1, the one place the weather is fetched, so that the panel,
+the assistant and anything else say the same. It also sends the notifications
+about severe weather.
 
 %prep
 %autosetup
@@ -56,14 +66,19 @@ and is now maintained by Orbylis Desktop.
 %meson_install
 %find_lang org.orbylis.panel.datetime
 
-%files -f org.orbylis.panel.datetime.lang
+%files -n orbylis-weather -f org.orbylis.panel.datetime.lang
+%license COPYING
+%{_libexecdir}/orbylis-weatherd
+%{_datadir}/dbus-1/services/org.orbylis.Weather1.service
+%{_datadir}/applications/org.orbylis.weather.desktop
+%{_datadir}/glib-2.0/schemas/org.orbylis.panel.weather.gschema.xml
+
+%files
 %license COPYING
 %{_bindir}/org.orbylis.weather.radar
 %{_libdir}/orbylispanel/
-%{_datadir}/applications/org.orbylis.weather.desktop
 %{_datadir}/applications/org.orbylis.weather.radar.desktop
 %{_datadir}/glib-2.0/schemas/org.orbylis.panel.datetime.gschema.xml
-%{_datadir}/glib-2.0/schemas/org.orbylis.panel.weather.gschema.xml
 %{_metainfodir}/org.orbylis.panel.datetime.metainfo.xml
 
 %changelog

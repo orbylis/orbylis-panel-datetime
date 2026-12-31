@@ -22,7 +22,7 @@ public class Weather.PanelWidget : Gtk.Box {
         append (alert_image);
     }
 
-    public void update (WeatherService service) {
+    public void update (Feed service) {
         var alert = service.alerts.size > 0 ? service.alerts[0] : null;
         var current = service.has_current () ? service.report.current : null;
 

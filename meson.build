@@ -92,20 +92,30 @@ weather_model_sources = files(
     'src/Weather/AlertTracker.vala',
     'src/Weather/Model.vala',
     'src/Weather/NwsParser.vala',
+    'src/Weather/Feed.vala',
     'src/Weather/Units.vala',
+    'src/Weather/Wire.vala',
 )
 
-weather_ui_sources = files(
+weather_names_sources = files('src/Weather/Names.vala')
+# Fetching the weather: the service's, and no one else's
+weather_service_sources = files(
+    'src/Weather/Exporter.vala',
     'src/Weather/GWeatherProvider.vala',
-    'src/Weather/Http.vala',
-    'src/Weather/Indicator.vala',
+    'src/Weather/Lookup.vala',
     'src/Weather/Notifier.vala',
     'src/Weather/Places.vala',
     'src/Weather/NwsProvider.vala',
+    'src/Weather/WeatherService.vala',
+)
+# Showing it: the panel's
+weather_ui_sources = files(
+    'src/Weather/Client.vala',
+    'src/Weather/Http.vala',
+    'src/Weather/Indicator.vala',
     'src/Weather/PanelWidget.vala',
     'src/Weather/PopoverWidget.vala',
     'src/Weather/RadarView.vala',
-    'src/Weather/WeatherService.vala',
 )
 weather_deps = [
     dependency('glib-2.0'),
@@ -127,9 +137,28 @@ shared_module(
     config_file,
     weather_model_sources,
     weather_ui_sources,
+    weather_names_sources,
     dependencies: weather_deps,
     install: true,
     install_dir : wingpanel_indicatorsdir,
+)
+
+weather_daemon = executable(
+    'orbylis-weatherd',
+    config_file,
+    weather_model_sources,
+    weather_service_sources,
+    weather_names_sources,
+    files('src/Weather/Daemon.vala', 'src/Weather/Http.vala'),
+    dependencies: weather_deps,
+    install: true,
+    install_dir: prefix / get_option('libexecdir'),
+)
+configure_file(
+    input: 'data' / 'org.orbylis.Weather1.service.in',
+    output: 'org.orbylis.Weather1.service',
+    configuration: {'libexecdir': prefix / get_option('libexecdir')},
+    install_dir: get_option('datadir') / 'dbus-1' / 'services',
 )
 
 # The radar in a window of its own, so that it is an app in the Dock and not part of the panel
